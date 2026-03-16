@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using WalletApi.Application.Interfaces;
 using WalletApi.Application.Services;
 using WalletApi.Domain.Interfaces;
+using WalletApi.Infrastructure.BackgroundJobs;
 using WalletApi.Infrastructure.Persistence;
 using WalletApi.Infrastructure.Repositories;
 
@@ -17,6 +18,9 @@ public static class DependencyInjection
 
         services.AddScoped<IWalletRepository, WalletRepository>();
         services.AddScoped<IWalletService, WalletService>();
+        services.AddScoped<ICurrencyRateRepository, CurrencyRateRepository>();
+
+        services.AddHostedService<EcbRateSyncJob>();
 
         return services;
     }
