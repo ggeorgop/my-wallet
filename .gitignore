@@ -1,0 +1,30 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## NuGet
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nupkg
+**/[Pp]ackages/*.config
+
+## Visual Studio
+.vs/
+*.swp
+*~
+
+## SQLite
+*.db
+*.db-shm
+*.db-wal
+
+## Rider
+.idea/
+
+## OS
+.DS_Store
+Thumbs.db
