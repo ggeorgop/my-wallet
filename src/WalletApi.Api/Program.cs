@@ -6,7 +6,7 @@ using WalletApi.Infrastructure.Persistence;
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? "Data Source=wallet.db";
+    ?? "Server=localhost;Database=WalletDb;Trusted_Connection=True;TrustServerCertificate=True";
 
 builder.Services.AddControllers();
 builder.Services.AddInfrastructure(connectionString);
